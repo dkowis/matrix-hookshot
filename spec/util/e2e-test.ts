@@ -384,7 +384,7 @@ export class E2ETestMatrixClient extends MatrixClient {
 
 export class E2ETestEnv<ML extends string = string> {
   static get workerId() {
-    const workerId = parseInt(process.env.VITEST_WORKER_ID);
+    const workerId = parseInt(process.env.VITEST_WORKER_ID ?? "", 10);
     if (isNaN(workerId)) {
       throw Error("WorkerID is invalid");
     }
@@ -470,6 +470,10 @@ export class E2ETestEnv<ML extends string = string> {
               regex: `@hookshot:${homeserver.domain}`,
               exclusive: true,
             },
+            ...(providedConfig?.serviceBots ?? []).map((bot) => ({
+              regex: `@${bot.localpart}:${homeserver.domain}`,
+              exclusive: true,
+            })),
           ],
           rooms: [],
           aliases: [],
