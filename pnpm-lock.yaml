@@ -224,6 +224,9 @@ catalogs:
       specifier: ^4.1.8
       version: 4.1.11
 
+patchedDependencies:
+  '@vector-im/matrix-bot-sdk@0.10.1-element.0': c1742a5f07799af45859ea5e896cf0c94b1dab5e7dcdf9c9cb0fb37c6c6aecc8
+
 importers:
 
   .:
@@ -293,7 +296,7 @@ importers:
         version: 12.0.1
       matrix-bot-sdk:
         specifier: npm:@vector-im/matrix-bot-sdk@0.10.1-element.0
-        version: '@vector-im/matrix-bot-sdk@0.10.1-element.0'
+        version: '@vector-im/matrix-bot-sdk@0.10.1-element.0(patch_hash=c1742a5f07799af45859ea5e896cf0c94b1dab5e7dcdf9c9cb0fb37c6c6aecc8)'
       matrix-widget-api:
         specifier: ^1.14.0
         version: 1.17.0
@@ -4254,7 +4257,6 @@ packages:
 
   glob@10.5.0:
     resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
-    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
     hasBin: true
 
   glob@13.0.6:
@@ -8679,7 +8681,7 @@ snapshots:
       - '@types/react-dom'
       - react-dom
 
-  '@vector-im/matrix-bot-sdk@0.10.1-element.0':
+  '@vector-im/matrix-bot-sdk@0.10.1-element.0(patch_hash=c1742a5f07799af45859ea5e896cf0c94b1dab5e7dcdf9c9cb0fb37c6c6aecc8)':
     dependencies:
       '@matrix-org/matrix-sdk-crypto-nodejs': 0.6.6
       another-json: 0.2.0
@@ -10619,7 +10621,7 @@ snapshots:
   matrix-appservice-bridge@12.0.1:
     dependencies:
       '@alloc/quick-lru': 5.3.0
-      '@vector-im/matrix-bot-sdk': 0.10.1-element.0
+      '@vector-im/matrix-bot-sdk': 0.10.1-element.0(patch_hash=c1742a5f07799af45859ea5e896cf0c94b1dab5e7dcdf9c9cb0fb37c6c6aecc8)
       chalk: 4.1.2
       express: 4.22.3
       express-rate-limit: 7.5.1(express@4.22.3)

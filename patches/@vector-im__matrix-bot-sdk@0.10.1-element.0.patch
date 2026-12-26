@@ -1,0 +1,14 @@
+diff --git a/lib/e2ee/RustEngine.js b/lib/e2ee/RustEngine.js
+index 9c9b43f4294038abf1a774df718af2666d5c5c04..84fb385e36144d930b4032e91f85c925db675022 100644
+--- a/lib/e2ee/RustEngine.js
++++ b/lib/e2ee/RustEngine.js
+@@ -139,7 +139,8 @@ class RustEngine {
+         settings.rotationPeriodMessages = BigInt(encEv.rotationPeriodMessages);
+         await this.lock.acquire(exports.SYNC_LOCK_NAME, async () => {
+             await this.machine.updateTrackedUsers(membersArray); // just in case we missed some
+-            await this.runOnly(1 /* RequestType.KeysQuery */);
++            // Always query: device list changes only reach intents that have other crypto data in the same transaction.
++            await this.processOutgoingRequests([this.machine.queryKeysForUsers(membersArray)]);
+             const keysClaim = await this.machine.getMissingSessions(membersArray);
+             if (keysClaim) {
+                 await this.processKeysClaimRequest(keysClaim);

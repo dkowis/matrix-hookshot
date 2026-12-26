@@ -16,3 +16,6 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   ssh2: true
+
+patchedDependencies:
+  '@vector-im/matrix-bot-sdk@0.10.1-element.0': patches/@vector-im__matrix-bot-sdk@0.10.1-element.0.patch
